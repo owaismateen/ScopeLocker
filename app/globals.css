@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Garnett';
+  src: url('/fonts/Garnett-Regular.woff') format('woff'),
+       url('/fonts/Garnett-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Garnett';
+  src: url('/fonts/Garnett-Medium.woff') format('woff'),
+       url('/fonts/Garnett-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Garnett';
+  src: url('/fonts/Garnett-Semibold.woff') format('woff'),
+       url('/fonts/Garnett-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Garnett';
+  src: url('/fonts/Garnett-Bold.woff') format('woff'),
+       url('/fonts/Garnett-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Garnett';
+  src: url('/fonts/Garnett-Black.woff') format('woff'),
+       url('/fonts/Garnett-Black.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@theme {
+  --font-heading: 'Garnett', sans-serif;
+  --font-sans: var(--font-inter), sans-serif;
+  --color-ghost-white: #F8F8FF;
+}
+
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.hk-button {
+  --border-width: 2px;
+  --radius: 10px;
+
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  color: #ffffff;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+
+  &.w-full {
+    display: flex;
+    width: 100%;
+    
+    .hk-button-inner {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  &:hover {
+    transform: scale(1.02);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: conic-gradient(
+      #ffffff 0%,
+      #333333 25%,
+      #000000 50%,
+      #888888 75%,
+      #ffffff 100%
+    );
+    animation: spin linear 2s infinite;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: var(--border-width);
+    left: var(--border-width);
+    right: var(--border-width);
+    bottom: var(--border-width);
+    background: #000000;
+    border-radius: calc(var(--radius) - var(--border-width));
+    z-index: 1;
+  }
+
+  .hk-button-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+html {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: inherit;
+  &:before,
+  &:after {
+    box-sizing: inherit;
+  }
+}
